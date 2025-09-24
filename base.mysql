@@ -1,0 +1,221 @@
+-- phpMyAdmin SQL Dump
+-- versión: 5.2.1
+-- Servidor: 127.0.0.1
+-- Tiempo de generación: 23-08-2025
+-- Versión de servidor: 10.4.32-MariaDB
+-- Versión de PHP: 8.2.12
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+CREATE DATABASE IF NOT EXISTS `urbanfix_crud` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE `urbanfix_crud`;
+
+-- --------------------------------------------------------
+-- Tabla: archivos_reporte
+-- --------------------------------------------------------
+CREATE TABLE `archivos_reporte` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `url_archivo` varchar(255) NOT NULL,
+  `tipo_archivo` enum('imagen','video') NOT NULL,
+  `id_reporte` int(11) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `id_reporte` (`id_reporte`)
+) ENGINE=InnoDB;
+
+-- --------------------------------------------------------
+-- Tabla: comentarios
+-- --------------------------------------------------------
+CREATE TABLE `comentarios` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `texto` text NOT NULL,
+  `fecha` datetime DEFAULT NULL,
+  `id_usuario` int(11) DEFAULT NULL,
+  `id_reporte` int(11) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `id_usuario` (`id_usuario`),
+  KEY `id_reporte` (`id_reporte`)
+) ENGINE=InnoDB;
+
+-- --------------------------------------------------------
+-- Tabla: historial_estado_reporte
+-- --------------------------------------------------------
+CREATE TABLE `historial_estado_reporte` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id_reporte` int(11) DEFAULT NULL,
+  `estado_anterior` varchar(50) DEFAULT NULL,
+  `estado_nuevo` varchar(50) DEFAULT NULL,
+  `fecha_cambio` datetime DEFAULT NULL,
+  `modificado_por` int(11) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `id_reporte` (`id_reporte`),
+  KEY `modificado_por` (`modificado_por`)
+) ENGINE=InnoDB;
+
+-- --------------------------------------------------------
+-- Tabla: juntas_accion_comunal
+-- --------------------------------------------------------
+CREATE TABLE `juntas_accion_comunal` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `nombre` varchar(100) NOT NULL,
+  `localidad` varchar(100) NOT NULL,
+  `direccion` varchar(200) DEFAULT NULL,
+  `telefono` varchar(20) DEFAULT NULL,
+  `correo` varchar(100) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB;
+
+-- --------------------------------------------------------
+-- Tabla: likes_reporte
+-- --------------------------------------------------------
+CREATE TABLE `likes_reporte` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id_usuario` int(11) DEFAULT NULL,
+  `id_reporte` int(11) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `id_usuario` (`id_usuario`),
+  KEY `id_reporte` (`id_reporte`)
+) ENGINE=InnoDB;
+
+-- --------------------------------------------------------
+-- Tabla: mediciones_bache
+-- --------------------------------------------------------
+CREATE TABLE `mediciones_bache` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `profundidad_cm` float DEFAULT NULL,
+  `ancho_cm` float DEFAULT NULL,
+  `largo_cm` float DEFAULT NULL,
+  `fecha_medicion` datetime DEFAULT NULL,
+  `id_reporte` int(11) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `id_reporte` (`id_reporte`)
+) ENGINE=InnoDB;
+
+-- --------------------------------------------------------
+-- Tabla: mensajes
+-- --------------------------------------------------------
+CREATE TABLE `mensajes` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id_emisor` int(11) DEFAULT NULL,
+  `id_receptor` int(11) DEFAULT NULL,
+  `mensaje` text NOT NULL,
+  `fecha_hora` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `id_emisor` (`id_emisor`),
+  KEY `id_receptor` (`id_receptor`)
+) ENGINE=InnoDB;
+
+-- --------------------------------------------------------
+-- Tabla: notificaciones
+-- --------------------------------------------------------
+CREATE TABLE `notificaciones` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `mensaje` text NOT NULL,
+  `fecha` datetime DEFAULT NULL,
+  `id_usuario` int(11) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `id_usuario` (`id_usuario`)
+) ENGINE=InnoDB;
+
+-- --------------------------------------------------------
+-- Tabla: reportes
+-- --------------------------------------------------------
+CREATE TABLE `reportes` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `descripcion` text NOT NULL,
+  `ubicacion` varchar(200) DEFAULT NULL,
+  `estado` enum('abierto','en_progreso','resuelto') DEFAULT 'abierto',
+  `fecha` datetime DEFAULT NULL,
+  `id_usuario` int(11) NOT NULL,
+  `id_tipo_bache` int(11) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `id_usuario` (`id_usuario`),
+  KEY `id_tipo_bache` (`id_tipo_bache`)
+) ENGINE=InnoDB;
+
+-- --------------------------------------------------------
+-- Tabla: tipos_bache
+-- --------------------------------------------------------
+CREATE TABLE `tipos_bache` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `nombre` varchar(100) NOT NULL,
+  `descripcion` text DEFAULT NULL,
+  `gravedad` enum('leve','media','alta') NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB;
+
+-- --------------------------------------------------------
+-- Tabla: roles
+-- --------------------------------------------------------
+CREATE TABLE `roles` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `nombre` enum('admin','ciudadano','jac') NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB;
+
+INSERT INTO `roles` (`id`, `nombre`) VALUES
+(1, 'admin'),
+(2, 'ciudadano'),
+(3, 'jac');
+
+-- --------------------------------------------------------
+-- Tabla: usuarios
+-- --------------------------------------------------------
+CREATE TABLE `usuarios` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `nombre` varchar(100) NOT NULL,
+  `apellido` varchar(100) NOT NULL,
+  `documento` varchar(20) NOT NULL UNIQUE,
+  `correo` varchar(100) NOT NULL UNIQUE,
+  `telefono` varchar(20) DEFAULT NULL,
+  `contrasena` varchar(200) NOT NULL,
+  `id_rol` int(11) NOT NULL,
+  `id_junta` int(11) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `id_rol` (`id_rol`),
+  KEY `id_junta` (`id_junta`),
+  CONSTRAINT `usuarios_ibfk_1` FOREIGN KEY (`id_junta`) REFERENCES `juntas_accion_comunal` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
+  CONSTRAINT `usuarios_ibfk_2` FOREIGN KEY (`id_rol`) REFERENCES `roles` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB;
+
+-- --------------------------------------------------------
+-- Datos de ejemplo
+-- --------------------------------------------------------
+INSERT INTO `usuarios` (`id`, `nombre`, `apellido`, `documento`, `correo`, `telefono`, `contrasena`, `id_rol`, `id_junta`) VALUES
+(1, 'Roni', 'Gómez', '123456789', 'jhon@gmail.com', '+57 3000000000', '123456', 2, NULL),
+(2, 'Brazino', 'Martínez', '987654321', 'brazino777@gmail.com', '3101111111', '777', 2, NULL);
+
+-- --------------------------------------------------------
+-- Relaciones
+-- --------------------------------------------------------
+ALTER TABLE `archivos_reporte`
+  ADD CONSTRAINT `archivos_reporte_ibfk_1` FOREIGN KEY (`id_reporte`) REFERENCES `reportes` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+ALTER TABLE `comentarios`
+  ADD CONSTRAINT `comentarios_ibfk_1` FOREIGN KEY (`id_usuario`) REFERENCES `usuarios` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
+  ADD CONSTRAINT `comentarios_ibfk_2` FOREIGN KEY (`id_reporte`) REFERENCES `reportes` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+ALTER TABLE `historial_estado_reporte`
+  ADD CONSTRAINT `historial_estado_reporte_ibfk_1` FOREIGN KEY (`id_reporte`) REFERENCES `reportes` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `historial_estado_reporte_ibfk_2` FOREIGN KEY (`modificado_por`) REFERENCES `usuarios` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+ALTER TABLE `likes_reporte`
+  ADD CONSTRAINT `likes_reporte_ibfk_1` FOREIGN KEY (`id_usuario`) REFERENCES `usuarios` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `likes_reporte_ibfk_2` FOREIGN KEY (`id_reporte`) REFERENCES `reportes` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+ALTER TABLE `mediciones_bache`
+  ADD CONSTRAINT `mediciones_bache_ibfk_1` FOREIGN KEY (`id_reporte`) REFERENCES `reportes` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+ALTER TABLE `mensajes`
+  ADD CONSTRAINT `mensajes_ibfk_1` FOREIGN KEY (`id_emisor`) REFERENCES `usuarios` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `mensajes_ibfk_2` FOREIGN KEY (`id_receptor`) REFERENCES `usuarios` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+ALTER TABLE `notificaciones`
+  ADD CONSTRAINT `notificaciones_ibfk_1` FOREIGN KEY (`id_usuario`) REFERENCES `usuarios` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+ALTER TABLE `reportes`
+  ADD CONSTRAINT `reportes_ibfk_1` FOREIGN KEY (`id_usuario`) REFERENCES `usuarios` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `reportes_ibfk_2` FOREIGN KEY (`id_tipo_bache`) REFERENCES `tipos_bache` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+COMMIT;

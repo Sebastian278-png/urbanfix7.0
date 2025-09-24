@@ -1,0 +1,295 @@
+/* Variables CSS aisladas para el componente Admin */
+.admin-page {
+  --admin-bg-primary: #000000;
+  --admin-bg-cards: #1a1a1a;
+  --admin-text-white: #ffffff;
+  --admin-text-light: #cccccc;
+  --admin-accent: #ffcc00;
+  --admin-shadow: 0 4px 12px rgba(255, 204, 0, 0.1);
+  --admin-border-radius: 8px;
+  --admin-transition: all 0.3s ease;
+}
+
+/* Estilos generales del contenedor principal */
+.admin-page {
+  background-color: var(--admin-bg-primary);
+  color: var(--admin-text-white);
+  min-height: 100vh;
+  position: relative;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* HEADER */
+.admin-page header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: rgba(26, 26, 26, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--admin-shadow);
+}
+
+.admin-page header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: var(--admin-accent);
+}
+
+.admin-page .perfil {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.admin-page .perfil span {
+  color: var(--admin-text-light);
+}
+
+.admin-page .perfil img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--admin-accent);
+}
+
+.admin-page .menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--admin-text-white);
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0.5rem;
+}
+
+/* SIDEBAR */
+.admin-page .sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 250px;
+  background-color: var(--admin-bg-cards);
+  padding: 2rem 1rem;
+  z-index: 200;
+  box-shadow: var(--admin-shadow);
+  transition: var(--admin-transition);
+  transform: translateX(0);
+}
+
+.admin-page .sidebar .close-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: var(--admin-text-light);
+  display: none;
+}
+
+.admin-page .sidebar a {
+  display: block;
+  color: var(--admin-text-white);
+  text-decoration: none;
+  padding: 0.8rem 1rem;
+  margin-bottom: 0.5rem;
+  border-radius: var(--admin-border-radius);
+  transition: var(--admin-transition);
+}
+
+.admin-page .sidebar a:hover {
+  background-color: var(--admin-accent);
+  color: var(--admin-bg-primary);
+}
+
+/* OVERLAY */
+.admin-page .overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  z-index: 150;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--admin-transition);
+}
+
+.admin-page .overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* CONTENIDO PRINCIPAL */
+.admin-page .contenido {
+  margin-left: 250px;
+  padding: 2rem;
+  transition: var(--admin-transition);
+}
+
+.admin-page .contenido h2 {
+  color: var(--admin-accent);
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+/* STATS CARDS */
+.admin-page .stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.admin-page .stat-card {
+  background-color: var(--admin-bg-cards);
+  padding: 1.5rem;
+  border-radius: var(--admin-border-radius);
+  box-shadow: var(--admin-shadow);
+  text-align: center;
+  transition: var(--admin-transition);
+}
+
+.admin-page .stat-card:hover {
+  transform: translateY(-5px);
+}
+
+.admin-page .stat-card h3 {
+  margin-top: 0;
+  color: var(--admin-text-light);
+  font-size: 1rem;
+  font-weight: normal;
+}
+
+.admin-page .stat-card p {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--admin-accent);
+}
+
+/* REPORT CARDS */
+.admin-page .card {
+  background-color: var(--admin-bg-cards);
+  padding: 1.5rem;
+  border-radius: var(--admin-border-radius);
+  margin-bottom: 1rem;
+  box-shadow: var(--admin-shadow);
+}
+
+.admin-page .card h3 {
+  margin-top: 0;
+  color: var(--admin-text-white);
+}
+
+.admin-page .card p {
+  color: var(--admin-text-light);
+  margin: 0.5rem 0;
+}
+
+.admin-page .card button {
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: var(--admin-border-radius);
+  margin-right: 0.5rem;
+  margin-top: 0.5rem;
+  cursor: pointer;
+  transition: var(--admin-transition);
+}
+
+.admin-page .card button:hover {
+  opacity: 0.9;
+  transform: scale(1.05);
+}
+
+.admin-page .card button:last-of-type {
+  background-color: #f44336;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+  .admin-page .menu-btn {
+    display: block;
+  }
+  
+  .admin-page .sidebar {
+    transform: translateX(-100%);
+  }
+  
+  .admin-page .sidebar.active {
+    transform: translateX(0);
+  }
+  
+  .admin-page .sidebar .close-btn {
+    display: block;
+  }
+  
+  .admin-page .contenido {
+    margin-left: 0;
+    padding: 1rem;
+  }
+  
+  .admin-page .stats {
+    grid-template-columns: 1fr;
+  }
+}
+/* Botones generales */
+button {
+  background-color: var(--accent, #ffd600);
+  color: #000;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  margin: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.2s ease;
+}
+
+/* Hover / efecto al pasar el mouse */
+button:hover {
+  background-color: #ffc107;
+  transform: scale(1.05);
+}
+
+/* Botones de eliminar (rojo) */
+button.delete-btn {
+  background-color: #ff4d4f;
+  color: #fff;
+}
+
+button.delete-btn:hover {
+  background-color: #ff1f1f;
+  transform: scale(1.05);
+}
+
+/* Botones de bloquear (naranja) */
+button.block-btn {
+  background-color: #ff7a00;
+  color: #fff;
+}
+
+button.block-btn:hover {
+  background-color: #ff5200;
+  transform: scale(1.05);
+}
+
+/* Botones de desbloquear (verde) */
+button.unblock-btn {
+  background-color: #4caf50;
+  color: #fff;
+}
+
+button.unblock-btn:hover {
+  background-color: #45a049;
+  transform: scale(1.05);
+}

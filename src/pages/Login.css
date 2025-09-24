@@ -1,0 +1,300 @@
+/* Login.css - Estilos exclusivos para el componente Login */
+
+/* ====== VARIABLES ====== */
+:root {
+  --accent: #FFD600;
+  --bg: #121212;
+  --card-bg: #1e1e1e;
+  --text: #f1f1f1;
+  --muted: #a9a9a9;
+  --error: #ff4d4d;
+  --success: #4caf50;
+  --transition: all 0.3s ease;
+}
+
+/* ====== CONTENEDOR PRINCIPAL ====== */
+.login-container {
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(135deg, #111, #1a1a1a);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  overflow: auto;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  position: relative;
+}
+
+/* ====== NAVBAR ====== */
+.login-container .navbar {
+  width: 100%;
+  padding: 20px 40px;
+  background: rgba(18, 18, 18, 0.95);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+.login-container .logo span {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: 1px;
+}
+
+/* ====== NAV LINKS ====== */
+.login-container .nav-links {
+  display: flex;
+  gap: 20px;
+  transition: var(--transition);
+}
+
+.login-container .nav-links button {
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 10px 15px;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: var(--transition);
+}
+
+.login-container .nav-links button:hover {
+  background: var(--accent);
+  color: #000;
+  box-shadow: 0 4px 10px rgba(255, 214, 0, 0.3);
+}
+
+/* ====== HAMBURGER ====== */
+.login-container .hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 42px;
+  height: 42px;
+  background: rgba(255, 214, 0, 0.1);
+  border: 1px solid rgba(255, 214, 0, 0.3);
+  border-radius: 8px;
+  cursor: pointer;
+  gap: 6px;
+  transition: var(--transition);
+}
+
+.login-container .hamburger span {
+  display: block;
+  width: 24px;
+  height: 3px;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: var(--transition);
+}
+
+.login-container .hamburger.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+  background: #fff;
+}
+.login-container .hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+.login-container .hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+  background: #fff;
+}
+
+/* ====== LOGIN CARD ====== */
+.login-card {
+  margin-top: 120px;
+  background-color: var(--card-bg);
+  padding: 40px 50px;
+  border-radius: 16px;
+  box-shadow: 0 12px 25px rgba(0,0,0,0.6);
+  max-width: 500px;
+  width: 100%;
+  animation: fadeIn 1s ease;
+  position: relative;
+  z-index: 10;
+}
+
+.login-card h2 {
+  font-size: 2rem;
+  margin-bottom: 30px;
+  text-align: center;
+  color: var(--accent);
+}
+
+/* ====== FORMULARIO ====== */
+.login-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.input-group {
+  position: relative;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 14px 16px;
+  background-color: #2c2c2c;
+  border: 2px solid #3a3a3a;
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 1rem;
+  transition: var(--transition);
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(255, 214, 0, 0.3);
+}
+
+.input-group input.error {
+  border-color: var(--error);
+}
+
+.error-message {
+  color: var(--error);
+  font-size: 0.9rem;
+  margin-top: 5px;
+}
+
+.submit-error {
+  text-align: center;
+  margin-top: -10px;
+}
+
+/* ====== BOTÓN ====== */
+.login-button {
+  width: 100%;
+  padding: 14px;
+  font-size: 1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--accent);
+  color: #000;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.login-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(134, 134, 133, 0.4);
+}
+
+.login-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ====== ENLACE A REGISTRO ====== */
+.register-link {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.register-link span {
+  color: var(--accent);
+  font-weight: bold;
+  cursor: pointer;
+  margin-left: 5px;
+  transition: var(--transition);
+}
+
+.register-link span:hover {
+  text-decoration: underline;
+}
+
+/* ====== FOOTER ====== */
+.login-footer {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* ====== ANIMACIONES ====== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.shake {
+  animation: shake 0.3s ease;
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-5px); }
+  100% { transform: translateX(0); }
+}
+
+.fade-out {
+  animation: fadeOut 0.3s ease forwards;
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 768px) {
+  .login-container .nav-links {
+    position: absolute;
+    top: 75px;
+    right: 20px;
+    background: rgba(18, 18, 18, 0.95);
+    flex-direction: column;
+    align-items: flex-end;
+    padding: 10px 20px;
+    gap: 10px;
+    border-radius: 10px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+
+  .login-container .nav-links.open {
+    max-height: 200px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+  }
+
+  .login-container .hamburger {
+    display: flex;
+  }
+
+  .login-card {
+    padding: 30px 20px;
+    width: 90%;
+    margin-top: 100px;
+  }
+}
+.register-link span {
+  color: var(--accent);
+  font-weight: bold;
+  cursor: pointer;      /* Asegura que sea clickeable */
+  margin-left: 5px;
+  transition: var(--transition);
+  display: inline-block; /* Evita que el click se bloquee en móviles */
+}
+
+.register-link span:hover {
+  text-decoration: underline;
+}
